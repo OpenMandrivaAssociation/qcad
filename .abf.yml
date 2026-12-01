@@ -1,4 +1,4 @@
 sources:
-  qcad-3.33.1.0.tar.gz: c4e4c30c1ce105adda19a8021d5c5d264ade38f3
-  qcadjsapi-3.33.1.0.tar.gz: 2263801f74454d4f43d632d3adef4b55eeb74cab
-  qtjsapi-3.33.1.0.tar.gz: b39107fff392eef32503590c17a67162b6be99ad
+  qcad-27.0.6.0.tar.gz: a58385952ada8ab6789f8009e7a6ce569a36ad94
+  qcadjsapi-27.0.6.0.tar.gz: 2e9ed39095d75be47fadc7c73f7339b85942c467
+  qtjsapi-27.0.6.0.tar.gz: bdd6a6917911cec66aab032391e9e2c11e44fae3

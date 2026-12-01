@@ -11,20 +11,20 @@
 
 Summary:	A professional CAD system
 Name:		qcad
-Version:	3.33.1.0
+Version:	27.0.6.0
 Release:	1
 Group:		Graphics
 License:	GPLv3 with exceptions, CC-BY, GPLv2+, LGPLv2.1, BSD
 URL:		https://www.qcad.org
 Source0:	https://github.com/qcad/qcad/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:	https://github.com/qcad/qcadjsapi/archive/refs/tags/qtjsapi-%{version}.tar.gz
-Source2:	https://github.com/qcad/qtjsapi/archive/refs/tags/qcadjsapi-%{version}.tar.gz
+Source1:	https://github.com/qcad/qtjsapi/archive/v%{version}/qtjsapi-%{version}.tar.gz
+Source2:	https://github.com/qcad/qcadjsapi/archive/v%{version}/qcadjsapi-%{version}.tar.gz
 # (tpg) https://bugreports.qt.io/browse/QTBUG-73834
 # dropped (no longer applies): Patch0:		qcad-fix-lto.patch
-Patch1:		qcad-3.27.8.7-fix-link-stage.patch
-Patch2:		fix-X11-linking.patch
-Patch4:		fix-qcadjsapi-linking.patch
-Patch3:		fix-cmake-versions.patch
+# dropped (no longer applies): Patch:		qcad-3.27.8.7-fix-link-stage.patch
+Patch1:		fix-X11-linking.patch
+Patch2:		fix-cmake-versions.patch
+Patch3:		fix-qcadjsapi-linking.patch
 BuildRequires:	gnutar
 BuildRequires:	ninja
 BuildRequires:	fontpackages-devel
@@ -102,16 +102,16 @@ CAD-systems such as AutoCAD(TM) and many others.
 
 %prep
 
-%setup -n qcad
+%setup -q -n qcad-%{version}
 mkdir -p %{_builddir}/qtjsapi
 mkdir -p %{_builddir}/qcadjsapi
-%patch -p1  1 2 3
+%patch -p1 1 2
 
 cd %{_builddir}/qtjsapi
 gtar -xvf %{_sourcedir}/qtjsapi-%{version}.tar.gz --strip=1
 cd %{_builddir}/qcadjsapi
 gtar -xvf %{_sourcedir}/qcadjsapi-%{version}.tar.gz --strip=1
-%patch -p1 4
+%patch -p1 3
 
 find . -name ".gitignore" -delete
 # use system libs
@@ -127,7 +127,7 @@ export CMAKE_GENERATOR=Ninja
 export CC=gcc
 export CXX=g++
 
-cd %{builddir}/qcad
+cd %{builddir}/qcad-%{version}
 %cmake  -DBUILD_QT6:BOOL=ON -DCMAKE_BUILD_TYPE:STRING=Release -Dractivated:BOOL=ON \
        -DCMAKE_CFLAGS_RELEASE="%{build_cflags} %(pkg-config --cflags Qt6UiTools)" \
        -DCMAKE_CXXFLAGS_RELEASE="%{build_cxxflags} %(pkg-config --cflags Qt6UiTools)" \
@@ -159,7 +159,7 @@ cd %{builddir}/qcadjsapi
 /usr/bin/ninja -j2
 
 %install
-%ninja_install -C %{builddir}/qcad/build
+%ninja_install -C %{builddir}/qcad-%{version}/build
 # libs
 install -dm 0755 %{buildroot}%{_libdir}/%{name}
 install -pm 0755 release/%{name}-bin %{buildroot}%{_libdir}/%{name}
