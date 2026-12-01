@@ -103,6 +103,8 @@ CAD-systems such as AutoCAD(TM) and many others.
 %prep
 
 %setup -q -n qcad-%{version}
+# qcadjsapi includes ../qcad/CMakeInclude.txt and compiles against ../qcad/src.
+ln -sfn qcad-%{version} %{_builddir}/qcad
 mkdir -p %{_builddir}/qtjsapi
 mkdir -p %{_builddir}/qcadjsapi
 %patch -p1 1 2
