@@ -93,7 +93,6 @@ CAD-systems such as AutoCAD(TM) and many others.
 /usr/lib/libandroid_uuid.a
 /usr/lib/libopennurbs.so
 /usr/lib/libopennurbsStatic.a
-/usr/lib/libopennurbs_public_freetype.a
 /usr/lib/libzlib.a
 #%{_datadir}/pixmaps/qcad.png
 %doc %{_mandir}/man1/qcad.1*
